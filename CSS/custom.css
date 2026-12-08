@@ -1,7 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap');
 
+/* ==========================================================================
+   VARIÁVEIS
+   ========================================================================== */
 :root {
-    /* base colors text*/
+    /* cores base */
     --color-light: #fff7ec;
     --color-light-b: #ffefd9;
 
@@ -16,103 +19,57 @@
 
     --color-highlight: #b89242;
 
-    /* font families */
+    /* fontes */
     --font-family: 'Cormorant Garamond', serif;
     --font-family-script: 'Great Vibes', cursive;
     --font-family-sans: 'Montserrat', sans-serif;
 }
 
 
-/* animações */
-/* @keyframes slideInDown {
-  0% {
-    opacity: 0;
-    transform: translateY(-30px); 
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);    
-  }
-}
-@keyframes slideInRight {
-  0% {
-    opacity: 0;
-    transform: translateX(-30px); 
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);    
-  }
-} */
-
-.reveal-u {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-.reveal-d {
-    opacity: 0;
-    transform: translateY(-30px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-.reveal-l {
-    opacity: 0;
-    transform: translateX(30px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
+/* ==========================================================================
+   ANIMAÇÕES DE REVELAR (classe .show é adicionada via JS)
+   ========================================================================== */
+.reveal-u,
+.reveal-d,
+.reveal-l,
 .reveal-r {
     opacity: 0;
-    transform: translateX(-30px);
     transition: opacity 0.6s ease-out, transform 0.6s ease-out;
 }
 
-.reveal-u.show, .reveal-d.show, .reveal-l.show, .reveal-r.show {
+.reveal-u {
+    transform: translateY(30px);
+}
+
+.reveal-d {
+    transform: translateY(-30px);
+}
+
+.reveal-l {
+    transform: translateX(30px);
+}
+
+.reveal-r {
+    transform: translateX(-30px);
+}
+
+.reveal-u.show,
+.reveal-d.show,
+.reveal-l.show,
+.reveal-r.show {
     opacity: 1;
     transform: translateY(0);
 }
 
 
-/* estilo de sessoes */
-
-.baixo {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    object-fit: cover;
-    pointer-events: none;
-}
-
-
+/* ==========================================================================
+   BASE
+   ========================================================================== */
 html,
 body {
     height: 100%;
     margin: 0;
     padding: 0;
-}
-
-section {
-    position: relative;
-    margin: 0;
-    padding: 0;
-    padding-top: 50px;
-    padding-bottom: 50px;
-    font-family: var(--font-family);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.service-card>section {
-    position: unset;
-    margin: 0;
-    padding: 0;
-    padding-top: 50px;
-    padding-bottom: 50px;
-    font-family: var(--font-family);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
 }
 
 h1,
@@ -126,26 +83,51 @@ h6 {
     margin: 0;
 }
 
+hr {
+    border: 1px solid var(--color-highlight);
+    width: 80%;
+    margin: 5px auto;
+}
+
+button {
+    background-color: var(--color-highlight);
+    color: var(--color-light);
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: var(--color-dark-secondary);
+}
+
+
+/* ==========================================================================
+   SEÇÕES
+   ========================================================================== */
+section {
+    position: relative;
+    margin: 0;
+    padding: 50px 0;
+    font-family: var(--font-family);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
 .light-section {
     background: linear-gradient(var(--color-light), var(--color-light-b));
     color: var(--color-dark);
     overflow: hidden;
     position: relative;
 
-    background-image: 
-    url('../ASSETS/IMG/lateral_e.png'), 
-    url('../ASSETS/IMG/lateral_d.png');
-  background-position: 
-    top left, 
-    top right;
-
-  background-repeat: 
-    repeat-y, 
-    repeat-y;
-  
-  background-size: 
-    auto, 
-    auto;
+    background-image:
+        url('../ASSETS/IMG/lateral_e.png'),
+        url('../ASSETS/IMG/lateral_d.png');
+    background-position: top left, top right;
+    background-repeat: repeat-y;
 }
 
 .dark-section {
@@ -155,6 +137,19 @@ h6 {
     position: relative;
 }
 
+.baixo {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+
+/* ==========================================================================
+   CABEÇALHO E NAVEGAÇÃO
+   ========================================================================== */
 header {
     position: relative;
     display: flex;
@@ -168,21 +163,6 @@ header {
     outline-offset: 2px;
 }
 
-.service-card>section>header {
-    background: none;
-}
-
-.service-card>section {
-    padding: 5px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-.service-card>section>p{
-    text-align: center;
-    white-space: normal;
-}
-
 nav {
     font-family: var(--font-family);
     margin: 0;
@@ -194,96 +174,15 @@ nav {
 nav>ul {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     max-width: 90%;
     list-style: none;
-    display: flex;
-    justify-content: center;
-    justify-items: center;
     margin: 0;
     padding: 0;
 }
+
 nav>ul>li {
     text-align: center;
-}
-
-
-/* estilo de elementos */
-.about-text{
-    width: 90%;
-}
-
-
-.contact-icon{
-    width: 100%;
-    max-width: 100px;
-    z-index: 2;
-}
-.contact-list-element{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    text-align: center;
-}
-.service-card {
-    width: fit-content;
-    max-width: 55%;
-    max-height: fit-content;
-    margin: 10px;
-    padding: 10px;
-    outline: 1px solid var(--color-highlight);
-    outline-offset: 2px;
-
-    background: linear-gradient(var(--color-light), var(--color-light-b));
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-
-    display: flex;
-    flex-direction: row;
-
-    z-index: 1;
-
-}
-.about-card {
-    width: fit-content;
-    max-width: 55%;
-    max-height: fit-content;
-    margin: 10px;
-    padding: 10px;
-    outline: 1px solid var(--color-highlight);
-    outline-offset: 2px;
-
-    background: linear-gradient(var(--color-light), var(--color-light-b));
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-
-    z-index: 1;
-
-}
-.fw{
-    flex-direction: row;
-}
-.bw{
-    flex-direction: row-reverse;
-}
-
-.service-img {
-    width: 100%;
-    max-width: 200px;
-    margin: 0;
-    padding: 0;
-    border: 1px solid var(--color-highlight);
-    border-radius: 5px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-hr {
-    border: 1px solid var(--color-highlight);
-    width: 80%;
-    margin: 5px auto;
 }
 
 nav>ul>li>a {
@@ -302,52 +201,148 @@ nav>ul>li>a:hover {
     height: auto;
     margin: 0;
     padding: 0;
-
-    animation: slideInDown 0.9s ease-in-out forwards;
 }
 
-button {
-    background-color: var(--color-highlight);
-    color: var(--color-light);
-    border: none;
-    padding: 10px 20px;
-    font-size: 16px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
+
+/* ==========================================================================
+   CARDS
+   ========================================================================== */
+.service-card,
+.about-card {
+    width: fit-content;
+    max-width: 55%;
+    max-height: fit-content;
+    margin: 10px;
+    padding: 10px;
+    outline: 1px solid var(--color-highlight);
+    outline-offset: 2px;
+
+    background: linear-gradient(var(--color-light), var(--color-light-b));
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    display: flex;
+    z-index: 1;
 }
 
-button:hover {
-    background-color: var(--color-dark-secondary);
+.service-card {
+    flex-direction: row;
 }
 
-/* controle de estilo por tamanho de tela */
+.about-card {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* direção do card: normal / invertido */
+.fw {
+    flex-direction: row;
+}
+
+.bw {
+    flex-direction: row-reverse;
+}
+
+/* seção dentro do card de serviço (herda o restante de "section") */
+.service-card>section {
+    position: unset;
+    padding: 5px;
+    justify-content: space-between;
+}
+
+.service-card>section>header {
+    background: none;
+}
+
+.service-card>section>p {
+    text-align: center;
+    white-space: normal;
+}
+
+.service-img {
+    width: 100%;
+    max-width: 200px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--color-highlight);
+    border-radius: 5px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ==========================================================================
+   OUTROS ELEMENTOS
+   ========================================================================== */
+.about-text {
+    width: 90%;
+}
+
+/* contato: centralizado; horizontal no PC e vertical no celular.
+   O "#contato" dá prioridade sobre os estilos de nav do Pico CSS */
+#contato nav {
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
+
+#contato nav>ul {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 60px;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+#contato nav>ul>li {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+.contact-list-element>a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+}
+
+.contact-icon {
+    width: 100px;
+}
+
+
+/* ==========================================================================
+   RESPONSIVO (telas até 768px)
+   ========================================================================== */
 @media (max-width: 768px) {
+    section nav>ul {
+        flex-direction: column;
+        align-items: center;
+        margin: 5px 0;
+    }
 
-    /* para telas menores que 768px */
-    section {
-        nav>ul {
-            flex-direction: column;
-            align-items: center;
-        }
+    section nav>ul>li {
+        margin: 5px 0;
+    }
 
-        header>nav>ul,
-        nav>ul {
-            margin: 5px 0;
-            padding: 0;
-        }
-
-        nav>ul>li {
-            margin: 5px 0;
-            padding: 0;
-        }
-
-        nav>ul>li>a {
-            padding: 5px;
-        }
+    section nav>ul>li>a {
+        padding: 5px;
     }
 
     .service-card {
         flex-direction: column;
         align-items: center;
+    }
+
+    #contato nav>ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
     }
 }
